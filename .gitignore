@@ -1,0 +1,3 @@
+# Ignore chart debug file
+chart.yaml
+distribution/templates/statefulset.yaml

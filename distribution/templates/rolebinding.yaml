@@ -1,0 +1,18 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ include "distribution.serviceAccountName" . }} # Use the same name as the service account for identifying it easily
+  labels:
+    {{- include "distribution.labels" . | nindent 4 }}
+  {{- with .Values.role.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ include "distribution.serviceAccountName" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "distribution.serviceAccountName" . }}
+    namespace: {{ .Release.Namespace }}
