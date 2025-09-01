@@ -136,3 +136,14 @@ nodeSelector: {}
 tolerations: []
 
 affinity: {}
+
+# Values to override pvc spec. The volume is dynamically provisioned by kubernetes
+pvc:
+  spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 10Gi
+    # By default we use the GKE standard-rwo storage classes
+    storageClassName: standard-rwo

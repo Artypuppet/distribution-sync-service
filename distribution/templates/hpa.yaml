@@ -4,7 +4,7 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: {{ include "distribution.fullname" . }}
   labels:
-    {{- include "distribution.labels" . | nindent 4 }}
+    {{- include "distribution.labels" . | nindent 2}}
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

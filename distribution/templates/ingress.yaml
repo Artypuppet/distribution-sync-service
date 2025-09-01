@@ -4,10 +4,10 @@ kind: Ingress
 metadata:
   name: {{ include "distribution.fullname" . }}
   labels:
-    {{- include "distribution.labels" . | nindent 4 }}
+    {{- include "distribution.labels" . | nindent 2}}
   {{- with .Values.ingress.annotations }}
   annotations:
-    {{- toYaml . | nindent 4 }}
+    {{- toYaml . | nindent 2}}
   {{- end }}
 spec:
   {{- with .Values.ingress.className }}

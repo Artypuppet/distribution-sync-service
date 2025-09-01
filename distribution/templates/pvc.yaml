@@ -1,0 +1,23 @@
+{{- if .Values.pvc.enabled -}}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "distribution.pvcName" . }} # Use the same name as the service account for identifying it easily
+  labels:
+    {{- include "distribution.labels" . | nindent 2}}
+  {{- with .Values.pvc.annotations }}
+  annotations:
+    {{- toYaml . | nindent 2}}
+  {{- end }}
+
+spec:
+{{- with .Values.pvc.spec }}
+  {{- toYaml . | nindent 2 }}
+{{- else }}
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard-rwo
+{{- end }}

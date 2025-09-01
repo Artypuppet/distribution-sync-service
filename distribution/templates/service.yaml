@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: {{ include "distribution.fullname" . }}
   labels:
-    {{- include "distribution.labels" . | nindent 4 }}
+    {{- include "distribution.labels" . | nindent 2}}
 spec:
   type: {{ .Values.service.type }}
   ports:
@@ -12,4 +12,4 @@ spec:
       protocol: TCP
       name: http
   selector:
-    {{- include "distribution.selectorLabels" . | nindent 4 }}
+    {{- include "distribution.selectorLabels" . | nindent 2}}

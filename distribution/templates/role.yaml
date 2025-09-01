@@ -4,14 +4,14 @@ kind: Role
 metadata:
   name: {{ include "distribution.serviceAccountName" . }}  # Use the same name as the service account for identifying it easily
   labels:
-    {{- include "distribution.labels" . | nindent 4 }}
+    {{- include "distribution.labels" . | nindent 2}}
   {{- with .Values.role.annotations }}
   annotations:
-    {{- toYaml . | nindent 4 }}
+    {{- toYaml . | nindent 2}}
   {{- end }}
 {{- with .Values.role.rules }}
 rules:
-    {{- toYaml . | nindent 4 }}
+    {{- toYaml . | nindent 2}}
 {{- end }}
 {{- end }}
   

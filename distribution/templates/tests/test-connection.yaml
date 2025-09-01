@@ -3,7 +3,7 @@ kind: Pod
 metadata:
   name: "{{ include "distribution.fullname" . }}-test-connection"
   labels:
-    {{- include "distribution.labels" . | nindent 4 }}
+    {{- include "distribution.labels" . | nindent 2}}
   annotations:
     "helm.sh/hook": test
 spec:
