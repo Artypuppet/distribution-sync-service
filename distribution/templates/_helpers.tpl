@@ -67,3 +67,10 @@ Create the name of the pvc to use
 {{- define "distribution.pvcName"-}}
 {{- printf "%s-registry-volume" . (include "distribution.fullname") | trunc 63 | trimSuffix "-" }}
 {{- end -}}
+
+{{/*
+Config map name for the distribution registry
+*/}}
+{{- define "distribution.configName"-}}
+{{- printf "%s-configmap-config" . (include "distribution.fullname") | trunc 63 | trimSuffix "-" }}
+{{-end -}}
